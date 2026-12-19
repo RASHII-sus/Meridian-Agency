@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://meridianleads.web.app/sitemap.xml
