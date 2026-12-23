@@ -6,6 +6,7 @@ Independent static website. Edit public/ as the authoritative codebase. All page
 - Preview: npm run preview — http://127.0.0.1:4182
 - Local inquiry requests target the local Firestore emulator on port 18887, never production. Without the emulator submissions fail safely.
 - Production inquiry endpoint remains the existing meridian-518118 Firestore inbox; the private CRM imports it as before. No credentials are stored here. Both sites intentionally share this backend contract.
+- Homepage: the "What do you sell?" buttons (globe.js) send a serviceChoice event that updates the example, company list, project and form. Picks are kept in localStorage (meridian-picks).
 - Existing Firebase canonical URLs are preserved pending an SEO decision.
 
 ## Template reference
@@ -18,3 +19,5 @@ The initial separation does not deploy anything. The repository has no remote or
 
 ## Verification
 Run npm test for build and integration endpoint checks. See TEST-RESULTS.md for the completed local browser checks.
+
+Pricing lives in public/pricing.html; the homepage only shows a summary, so update prices in both. Client reviews go in the list at the top of public/reviews.js; empty slots show as labelled placeholders.

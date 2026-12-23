@@ -20,7 +20,7 @@ function update(){
   Monthly:'We’ll agree on volume, frequency and pricing together.',
   Call:'This proposes a time. You’ll receive a reply before anything is booked.'
  }[kind];
- send.textContent=(preview?'Test · ':'')+({Sample:'Request my sample',Pilot:'Discuss this pilot',Monthly:'Request a quote',Call:'Request a call'})[kind]+' ↗';
+ send.textContent=(preview?'Test · ':'')+({Sample:'Get 3 free accounts',Pilot:'Discuss this pilot',Monthly:'Request a quote',Call:'Request a call'})[kind]+' ↗';
  send.disabled=busy;
 }
 function step(second,focus=true){
@@ -115,6 +115,9 @@ apply.onclick=()=>{
 $('#hotelBrief').onclick=()=>adapt(niches[$('#projectChoice').selectedIndex]);
 $('#adapt').onclick=()=>adapt(niches[group]);
 receipt.querySelector('button').onclick=()=>{choose('Sample');fields.kind.focus()};
+document.addEventListener('serviceChoice',e=>{
+ if(!busy&&!fields.market.value.trim()&&!fields.criteria.value.trim())fields.service.value=niches[e.detail][2]
+})
 document.addEventListener('countryBrief',e=>{
  if(busy)return
  choose('Sample')
@@ -145,6 +148,8 @@ try{
 if(!carried)adapt(niches.find(n=>n[0]===params.get('service')))
 
 if(['15','40'].includes(params.get('pilot')))choose('Pilot',params.get('pilot'));
+else if(params.get('plan')==='monthly')choose('Monthly');
+else if(params.get('plan')==='call')choose('Call');
 function values(){
  const v=Object.fromEntries(['name','email','company','kind','market','criteria','service'].map(k=>[k,fields.namedItem(k).value.trim()]));
  v.language="English";
