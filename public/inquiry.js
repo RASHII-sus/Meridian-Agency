@@ -9,7 +9,8 @@ let busy=false,previous='',id='',template;
 const pack=()=>fields.kind.value==='Pilot'?fields.size.value:'';
 function update(){
  const kind=fields.kind.value,call=kind==='Call';
- $('#when').hidden=!call;$('#package').hidden=kind!=='Pilot';
+ $('#when').hidden=!call;$('#package').hidden=kind!=='Pilot';$('#volumeRow').hidden=kind!=='Monthly';
+ fields.criteria.maxLength=kind==='Monthly'?560:600; // leaves room for the monthly volume line
  fields.slot.required=call;
  if(!call){fields.slot.value='';fields.slot.setCustomValidity('')}
  $('#zone').textContent=zone.replaceAll('_',' ')+' · I’ll confirm availability by email.';
@@ -39,7 +40,7 @@ function step(second,focus=true){
 function advance(){
  const v=values();
  fields.market.setCustomValidity(v.market?'':'Enter your target market.');
- fields.criteria.setCustomValidity(v.criteria.length>=4?'':'Describe the accounts you need.');
+ fields.criteria.setCustomValidity(fields.criteria.value.trim().length<4?'Describe the accounts you need.':v.criteria.length>600?'Shorten this to 560 characters.':'');
  fields.slot.setCustomValidity(v.kind==='Call'&&!(Date.parse(fields.slot.value)>Date.now())?'Choose a time in the future.':'');
  for(const input of $('#stepOne').querySelectorAll('input,textarea,select'))if(!input.reportValidity())return;
  step(true);
@@ -147,6 +148,7 @@ try{
 }catch{}
 if(!carried)adapt(niches.find(n=>n[0]===params.get('service')))
 
+if([...fields.volume.options].some(o=>o.value===params.get('volume')))fields.volume.value=params.get('volume');
 if(['15','40'].includes(params.get('pilot')))choose('Pilot',params.get('pilot'));
 else if(params.get('plan')==='monthly')choose('Monthly');
 else if(params.get('plan')==='call')choose('Call');
@@ -156,6 +158,7 @@ function values(){
  v.email=v.email.toLowerCase();
  v.time=v.kind==='Call'&&fields.slot.value?new Date(fields.slot.value).toISOString()+' '+zone:'';
  v.packageSize=pack();
+ if(v.kind==='Monthly'&&fields.volume.value)v.criteria+='\nEach month: '+fields.volume.selectedOptions[0].textContent;
  v.source=('firebase-'+(params.get('utm_source')||'direct')).replace(/[^a-z0-9_-]/ig,'').slice(0,40);
  return v
 }
@@ -190,7 +193,7 @@ form.onsubmit=async e=>{
 };
 })();
 document.querySelector('[name=criteria]').addEventListener('input',e=>{
- document.querySelector('#lengthHint').textContent=(600-e.target.value.length)+' characters remaining';
+ document.querySelector('#lengthHint').textContent=(e.target.maxLength-e.target.value.length)+' characters remaining';
 });
 
 
