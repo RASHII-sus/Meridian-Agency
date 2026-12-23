@@ -1,4 +1,4 @@
-# Meridian firebase website
+# Meridian
 
 Independent static website. Edit public/ as the authoritative codebase. All pages, styles, scripts and assets are private copies of the current baseline. No shared folders or dependencies on the sibling website or CRM source.
 
