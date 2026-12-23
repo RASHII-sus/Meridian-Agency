@@ -24,22 +24,8 @@ expand.onclick=()=>{const open=expand.textContent==='Expand all';items.filter(d=
 update()
 })()
 
-// Native sticky panels release at their grid boundary. Let tall panels flow normally.
+// Anchor links stop below the header, whatever its height
 ;(()=>{
- const root=document.documentElement,header=document.querySelector('header')
- const panels=document.querySelectorAll('.intro,.intro h1,#faq .split>div:first-child,.reading aside,.reading aside strong,#brief .duo>div:first-child')
- function fit(){
-  const height=header.offsetHeight
-  root.style.setProperty('--nav-height',height+'px')
-  for(const panel of panels){
-   const compact=matchMedia('(max-width:760px)').matches
-   panel.classList.toggle('pin-disabled',panel.offsetHeight>(innerHeight-height)*(compact?.46:.85))
-  }
- }
- fit()
- const observer=new ResizeObserver(fit)
- observer.observe(header)
- panels.forEach(panel=>observer.observe(panel))
- addEventListener('resize',fit)
+ const header=document.querySelector('header'),fit=()=>document.documentElement.style.setProperty('--nav-height',header.offsetHeight+'px')
+ fit();new ResizeObserver(fit).observe(header)
 })()
-

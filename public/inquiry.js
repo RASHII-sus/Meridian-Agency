@@ -16,12 +16,12 @@ function update(){
  $('#zone').textContent=zone.replaceAll('_',' ')+' · I’ll confirm availability by email.';
  $('#formTitle').textContent=fields.kind.selectedOptions[0].text;
  $('#estimate').textContent={
-  Sample:'We’ll review fit and agree on what the first three examples should demonstrate.',
+  Sample:'Three accounts matched to your market, free.',
   Pilot:pack()==='40'?'40 accounts · $200 USD. Scope and delivery date confirmed before payment.':'15 accounts · $75 USD. Scope and delivery date confirmed before payment.',
-  Monthly:'We’ll agree on volume, frequency and pricing together.',
+  Monthly:{20:'$95 USD a month, $4.75 per account.',50:'$225 USD a month, $4.50 per account.',100:'$400 USD a month, $4.00 per account.','over-100':'I’ll reply with a price for your volume.'}[fields.volume.value]||'20 accounts for $95, 50 for $225 or 100 for $400 a month, in USD.',
   Call:'This proposes a time. You’ll receive a reply before anything is booked.'
  }[kind];
- send.textContent=(preview?'Test · ':'')+({Sample:'Get 3 free accounts',Pilot:'Discuss this pilot',Monthly:'Request a quote',Call:'Request a call'})[kind]+' ↗';
+ send.textContent=(preview?'Test · ':'')+({Sample:'Get 3 free accounts',Pilot:'Request this pack',Monthly:'Request this plan',Call:'Request a call'})[kind]+' ↗';
  send.disabled=busy;
 }
 function step(second,focus=true){
@@ -64,7 +64,7 @@ function adapt(n){
  }
  fields.service.value=n[2];template=n;fields.criteria.dispatchEvent(new Event('input',{bubbles:true}));
 }
-fields.kind.onchange=fields.size.onchange=update;
+fields.kind.onchange=fields.size.onchange=fields.volume.onchange=update;
 fields.slot.oninput=()=>fields.slot.setCustomValidity('');
 document.querySelectorAll('[data-plan],a[href="#brief"].cta').forEach(a=>a.onclick=()=>choose(a.dataset.plan||'Sample',a.dataset.size));
 const dialog=$('#references'), refList=$('#refList'), apply=$('#applyRefs')

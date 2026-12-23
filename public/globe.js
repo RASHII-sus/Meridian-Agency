@@ -2,8 +2,8 @@
  const planet=$('.planet'),ctx=planet.querySelector('canvas').getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)')
  const rad=Math.PI/180,cos=Math.cos,sin=Math.sin
  const points=earthData.dots.map(([a,b])=>[cos(a*rad)*sin(b*rad),sin(a*rad),cos(a*rad)*cos(b*rad)])
- const markets=[['UK',51.5,-.12,'The Rathbone Hotel','London, UK','A direct booking rate gives a web agency a specific mobile checkout journey to review.'],['AU',-33.87,151.2,'Sydney Implant Institute','Sydney, Australia','A dedicated location page offers a starting point for checking local treatment searches.'],['US',40.71,-74,'Marble','New York, US','Restaurant inventory software raises a practical question about training kitchen teams.']]
- let active=0,lon=-25,lat=12,goal=null,playing=!motion.matches,visible=true,last=0,frame=0,custom=null,drag=null
+ const markets=[['UK',51.5,-.12,'The Rathbone Hotel','London, UK','A direct booking rate gives a web agency a specific mobile checkout journey to review.'],['AU',-33.87,151.2,'Sydney Implant Institute','Sydney, Australia','A dedicated location page gives a local SEO team a clear place to start.'],['US',40.71,-74,'Marble','New York, US','Restaurant inventory software raises a practical question about training kitchen teams.']]
+ let active=0,lon=-25,lat=12,goal=null,playing=false,visible=true,last=0,frame=0,custom=null,drag=null
  const pins=markets.map(([label],i)=>{
   const b=document.createElement('button');b.textContent=label;b.className='pin';b.setAttribute('aria-label','Show '+label+' research');b.onclick=()=>choose(i);planet.append(b);return b
  })
@@ -61,7 +61,7 @@
  const sell=[...document.querySelectorAll('.sell button')]
  function press(i){sell.forEach((b,n)=>b.setAttribute('aria-pressed',n===i))}
  function pick(i,move=true){
-  $('.sample').href='#research';$('.sample .foot b').textContent='See the research ↗';$('.sample small').textContent='Account spotlight';$('.sample .tag').textContent='Source linked'
+  $('.sample').href='#research';$('.sample .foot b').textContent='See the account ↗';$('.sample small').textContent='Account spotlight';$('.sample .tag').textContent='Example'
   active=i;press(i);const [code,phi,lambda,name,place,note]=markets[i]
   if(move){custom=null;focusAt(phi,lambda)}
 
@@ -86,7 +86,7 @@
   else{
    press(-1);custom=[phi,lambda];locator.textContent=code;focusAt(phi,lambda)
    $('.sample small').textContent='Market enquiry';$('.sample .tag').textContent='Custom brief'
-   $('.sample h3').textContent=name;$('.sample p').textContent='Tell Rashid which companies to look for. Research availability will be confirmed by email.'
+   $('.sample h3').textContent=name;$('.sample p').textContent='Tell Rashid which companies to look for. You’ll get a reply by email.'
    $('.sample .foot span').textContent=code;$('.sample .foot b').textContent='Start a brief ↗'
    $('.sample').href='#brief'
    $('.sample').onclick=()=>document.dispatchEvent(new CustomEvent('countryBrief',{detail:name}))
@@ -94,14 +94,13 @@
  }
 planet.onpointerdown=e=>{if(e.target.closest('button'))return;drag=[e.clientX,e.clientY,lon,lat,playing];planet.setPointerCapture(e.pointerId);goal=null;spin(false)}
  planet.onpointermove=e=>{if(!drag)return;lon=drag[2]-(e.clientX-drag[0])*140/planet.clientWidth;lat=Math.max(-85,Math.min(85,drag[3]+(e.clientY-drag[1])*.25));schedule()}
- planet.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5)spin(!drag[4]);drag=null}
+ planet.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){};drag=null}
  planet.onkeydown=e=>{
   if(e.target!==planet)return
-  if(['Enter',' '].includes(e.key)){e.preventDefault();spin(!playing)}
   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();focusAt(lat,lon+(e.key==='ArrowLeft'?-35:35))}
  }
  planet.onlostpointercapture=()=>drag=null
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(planet)
- document.addEventListener('visibilitychange',schedule);motion.onchange=()=>spin(!motion.matches)
+ document.addEventListener('visibilitychange',schedule)
  new ResizeObserver(schedule).observe(planet);pick(0,false);spin(playing)
 })()

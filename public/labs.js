@@ -2,7 +2,6 @@
 const $=q=>document.querySelector(q)
 const at=id=>document.getElementById(id),idx=id=>at(id).selectedIndex
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-function reveal(el){if(!reduced.matches)el.animate([{opacity:.3,clipPath:'inset(0 0 30% 0)'},{opacity:1,clipPath:'inset(0)'}],{duration:330})}
 if(at('city')){
 function hotel(){
  const [city,area,price,domain]=[['London','Soho','£165','co.uk'],['New York','Tribeca','$249','com'],['Sydney','The Rocks','A$285','com.au'],['Lahore','Gulberg','Rs 24,000','pk']][idx('city')]
@@ -13,9 +12,8 @@ function hotel(){
  at('hotelAction').textContent=['Check availability','Plan an event','Find a table'][n]+' →'
  at('hotelFlow').hidden=true
  at('hotelFlow').textContent=['Garden room · '+price+' · Breakfast included','Boardroom · 12 seats  /  Terrace · 80 guests','Two guests · 6:30 pm or 8:15 pm'][n]
- reveal($('.hotel'))
 }
-at('hotelAction').onclick=()=>{const panel=at('hotelFlow');panel.hidden=!panel.hidden;if(!panel.hidden)reveal(panel)}
+at('hotelAction').onclick=()=>{const panel=at('hotelFlow');panel.hidden=!panel.hidden}
 at('device').onclick=()=>{const mobile=$('.mockWindow').classList.toggle('compact');at('device').textContent=mobile?'Desktop view':'Mobile view';at('device').setAttribute('aria-pressed',mobile)}
 at('city').onchange=at('goal').onchange=hotel;hotel()
 }

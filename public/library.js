@@ -32,18 +32,18 @@ function setPick(p,on){on?picks.add(p.key):picks.delete(p.key);reflect()}
 function report(p){
  const box=make('article','','report'),top=make('div','','reportTop'),site=make('span',p.domain);
  top.append(make('span',p.type,'tag'),make('h3',p.name),site);
- const facts=make('dl');for(const [k,v] of [['Signal',p.sig],['City',p.city],...p.facts]){const d=make('div');d.append(make('dt',k),make('dd',v));facts.append(d)}
- const src=make('a',p.set==='US SaaS'?'See the Y Combinator list ↗':'Check the source ↗');Object.assign(src,{href:p.src,target:'_blank',rel:'noopener noreferrer'});
- const seen=make('p',p.checked?'Page opened 23 December 2026 ':'The page didn’t open on 23 December 2026, so check it first. ','seen'+(p.checked?'':' stale'));seen.append(src);
+ const facts=make('dl');for(const [k,v] of [['Signal',p.sig],['City',p.city],...p.facts.filter(f=>!/ seen$/.test(f[1]))]){const d=make('div');d.append(make('dt',k),make('dd',v));facts.append(d)}
+ const src=make('a',p.set==='US SaaS'?'Y Combinator directory ↗':'Visit the page ↗');Object.assign(src,{href:p.src,target:'_blank',rel:'noopener noreferrer'});
+ const seen=make('p','','seen');seen.append(src);
  const ask=make('div','','askBox'),copy=make('button','Copy');ask.append(make('b','Question to open with'),make('blockquote',p.ask),copy);
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(p.ask);copy.textContent='Copied'}catch{copy.textContent='Select the text to copy'}};
- const notes=make('dl','','notes');for(const [k,v] of [['Why it’s worth a look',p.why],['What I’d investigate',p.act],['Who to ask for',p.role],['Confirm first',p.confirm]]){const d=make('div');d.append(make('dt',k),make('dd',v));notes.append(d)}
+ const notes=make('dl','','notes');for(const [k,v] of [['Reason',p.why],['Who to ask for',p.role]]){const d=make('div');d.append(make('dt',k),make('dd',v));notes.append(d)}
  const pick=make('button',picks.has(p.key)?'Remove from picks':'Add to picks','pick');pick.onclick=()=>{setPick(p,!picks.has(p.key));show();($('#panel .pick')||$('#rows .pick'))?.focus({preventScroll:true})};
- box.append(top,make('h4','On their public page'),facts,seen,make('h4','How I’d use it'),notes,ask,pick);return box;
+ box.append(top,make('h4','Company'),facts,seen,make('h4','Why contact them'),notes,ask,pick);return box;
 }
 function show(){
   tabs.forEach((t,n)=>t.setAttribute('aria-pressed',String(!reviewing&&n===group)));
-  const base=reviewing?prospects.filter(p=>picks.has(p.key)):prospects.slice(group*20,group*20+20);
+  const base=reviewing?prospects.filter(p=>picks.has(p.key)):prospects.slice(group*20,group*20+20).filter(p=>p.checked);
   options($('#city'),'All cities',tally(base,'city').sort((a,b)=>a[0].localeCompare(b[0])).map(([c,n])=>[c,c+' ('+n+')']));
   options($('#trait'),'Any page detail',tally(base,'traits').map(([t,n])=>[t,traitNames[t]+' ('+n+')']));
   const kinds=tally(base,'type').sort((a,b)=>b[1]-a[1]);if(!kinds.some(k=>k[0]===kind))kind='';
@@ -64,8 +64,7 @@ function show(){
     row.append(label,open);if(on&&!wide.matches)row.append(report(p));rows.append(row);
   }
   const panel=$('#panel'),p=wide.matches&&prospects[active];panel.hidden=!wide.matches||!p;
-  if(p){const changed=panel.dataset.i!==String(active);panel.replaceChildren(report(p));panel.dataset.i=active;
-   if(changed&&!matchMedia('(prefers-reduced-motion:reduce)').matches)panel.firstChild.animate([{opacity:.25},{opacity:1}],{duration:220,easing:'ease-out'})}
+  if(p){panel.replaceChildren(report(p));panel.dataset.i=active}
   $('#range').textContent=results.length?'Showing '+visible.length+' of '+results.length:'';
   $('#more').hidden=results.length<=size;$('#more').textContent=expanded?'Show fewer':'Show all '+results.length;$('#more').setAttribute('aria-expanded',expanded);
 }
