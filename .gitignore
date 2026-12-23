@@ -1,0 +1,8 @@
+node_modules/
+dist/
+generated-review/
+.vercel/
+.firebase/
+.env*
+*-debug.log
+test-results/

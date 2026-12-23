@@ -1,0 +1,22 @@
+<section id="services" class="wrap pad labs">
+<div class="labIntro"><small>Our services</small><h2>What makes a prospect worth contacting?</h2>
+</div>
+<div class="labStack">
+<article id="webLab"><div class="labHeading"><img src="/service-0.svg" alt=""><h3>Web development</h3></div>
+<p>Try a different market or booking goal. See how a hotel’s homepage changes to help visitors take the next step.</p>
+<div class="labControls"><label>Market<select id="city"><option>London, UK</option><option>New York, US</option><option>Sydney, AU</option><option>Lahore, PK</option></select></label><label>Site goal<select id="goal"><option>Direct bookings</option><option>Event enquiries</option><option>Restaurant bookings</option></select></label></div>
+<div class="mockWindow"><div class="urlBar"><span>● ● ●</span><span id="domain"></span><button id="device" aria-pressed="false">Mobile view</button></div>
+<div class="hotel" aria-live="polite"><b>THE LINDEN</b><h4></h4><p></p><button id="hotelAction"></button><div id="hotelFlow" hidden></div></div></div>
+<p class="context">Fictional hotel · Sample pricing and availability</p><a class="useDemo" data-service="web-development" href="#brief">Use my selections ↗</a><a href="/web-development.html">Find website redesign prospects ↗</a></article>
+<article id="seoLab"><div class="labHeading"><img src="/service-1.svg" alt=""><h3>Local SEO</h3></div>
+<p>Search for a dental service. Compare how location and intent change which clinic pages surface first.</p>
+<label>Keyword<input type="search" id="term" value="dental implants" maxlength="70"></label>
+<div class="labControls"><label>Location<select id="area"><option>Sydney</option><option>Melbourne</option><option>Brisbane</option></select></label><label>Intent<select id="intent"><option>Book a visit</option><option>Compare prices</option><option>Learn more</option></select></label></div>
+<div class="results"><div id="visibility" role="status"></div><div id="ranking"></div><p id="why"></p></div>
+<p class="context">Simulation with fictional clinics. Scores reflect keyword matches, city and intent. No live rankings or traffic estimates.</p><a class="useDemo" data-service="seo" href="#brief">Use my selections ↗</a><a href="/seo.html">Explore local SEO opportunities ↗</a></article>
+<article id="saasLab"><div class="labHeading"><img src="/service-2.svg" alt=""><h3>B2B SaaS</h3></div>
+<p>Choose a team and a bottleneck. Run a sample task to see which software features would help.</p>
+<div class="labControls"><label>Business<select id="business"><option>Digital agency</option><option>Software company</option><option>Online retailer</option></select></label><label>Requirement<select id="need"><option>Manage enquiries</option><option>Onboard customers</option><option>Resolve issues</option></select></label></div>
+<div class="consoleDemo"><small id="moduleName"></small><h4 id="feature"></h4><div id="metrics" aria-live="polite"></div><ol id="flow"></ol><button id="runTask">Run sample task →</button><span id="taskStatus" role="status"></span></div>
+<p class="context">Sample dashboard · No messages sent or CRM data changed</p><a class="useDemo" data-service="saas" href="#brief">Use my selections ↗</a><a href="/saas.html">Find companies that fit your software ↗</a></article>
+</div></section>

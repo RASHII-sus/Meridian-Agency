@@ -1,0 +1,59 @@
+.serviceHero{background:radial-gradient(ellipse at 88% 65%,#314464,transparent 45%),#131c2c}
+.servicePage .pageTitle{grid-template-columns:1fr 26%;gap:8%;padding-block:clamp(54px,6vw,105px)}
+.servicePage .pageTitle h1{font-size:clamp(42px,4.6vw,78px);max-width:19ch}
+.servicePage em{font-style:normal;color:#ffb16a}
+.servicePage .pageTitle p{color:#d1d9e7;max-width:53ch;line-height:1.65}
+.servicePage .pageTitle img{justify-self:center;box-shadow:0 0 0 16px #ffffff08,0 0 0 36px #ffffff05;transform:rotate(5deg)}
+.servicePage .cta{background:#ffa657;color:#20170f;border-radius:13px}
+.servicePage .cta:hover{background:#ffc084;color:#20170f}
+.servicePage .actions>a+a:hover{color:#ffb16a}
+.serviceLayout{display:grid;grid-template-columns:23% 1fr;gap:9%;align-items:start;padding-block:clamp(50px,6vw,98px)}
+.serviceLayout aside{position:sticky;top:var(--pin);border-left:2px solid #eceef2;padding-left:22px}
+.serviceLayout aside a{font-size:15px;color:#474e63}
+.serviceLayout aside a:hover{color:#a33d0d}
+.serviceLayout aside button{justify-self:start}
+.serviceContent{max-width:850px}
+.serviceContent h2{font-size:clamp(33px,3vw,52px);margin:14px 0 22px;max-width:24ch}
+.serviceContent section+section{margin-top:56px;border-top:1px solid var(--line);padding-top:54px}
+.serviceContent small{color:#994414}
+.serviceContent a:not(.cta){color:#9d400e;font-weight:620}
+.accountBook{border-radius:20px;border:1px solid #dce2eb;background:white;box-shadow:0 14px 40px #14213c0b;overflow:hidden}
+.accountChoices,.sizes{display:flex;gap:6px;background:#f1f4f8;padding:9px}
+.accountChoices button,.sizes button{flex:1;border:none;background:transparent;color:#364360;line-height:1.35;transition:background .15s}
+.accountChoices button:is([aria-pressed=true],:hover),.sizes button:is([aria-pressed=true],:hover){background:#182338;color:white}
+.accountBook article,.quoteBox{padding:clamp(18px,2.4vw,38px)}
+.accountTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.accountTop strong{font-size:clamp(19px,1.6vw,25px);letter-spacing:-.03em}
+.accountBook dl{display:grid;grid-template-columns:30% 1fr;gap:12px;margin:22px 0;border-top:1px solid #e2e7ef;padding-top:20px}
+.accountBook dt{font-size:15px;color:#5b6678}
+.accountBook dd{margin:0;font-weight:550}
+.opening{background:#fff6ec;border-radius:14px;padding:22px}
+.opening blockquote{font-weight:540;font-size:clamp(18px,1.5vw,23px);line-height:1.45;letter-spacing:-.022em;margin:10px 0 18px}
+.opening button{border-color:#ebc6a9}
+.serviceContent .disclaimer{font-size:14px;margin-bottom:12px}
+.fieldLink{display:inline-block;margin-top:24px}
+.quoteBox{background:#182338;color:white;border-radius:20px}
+.sizes{max-width:380px;border-radius:14px;padding:5px}
+.quoteBox strong{display:block;font-size:38px;letter-spacing:-.04em;margin-top:22px}
+.quoteBox p{margin:0 0 24px;color:#ccd7e8;font-size:16px}
+@media(max-width:960px){
+.serviceLayout{grid-template-columns:26% 1fr;gap:5%}
+.accountChoices button,.sizes button{padding:12px 6px;font-size:13px}
+}
+@media(max-width:760px){
+.servicePage .pageTitle{gap:24px}
+.servicePage .pageTitle img{box-shadow:0 0 0 9px #ffffff09}
+.serviceLayout{display:block;padding-top:20px}
+.serviceLayout aside{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:0 0 20px;border:0;border-bottom:1px solid #ddd;margin-bottom:34px}
+.serviceLayout aside small{display:none}
+.serviceLayout aside a{font-size:14px}
+.servicePage .actions{align-items:start;gap:18px}
+.serviceContent p,.servicePage .pageTitle p{font-size:16px}
+.accountBook dl{display:block}
+.accountBook dd{margin-bottom:12px}
+.accountChoices{gap:2px;padding:6px}
+.accountChoices button{font-size:12px;padding:9px 4px}
+.opening{padding:16px}
+.serviceContent section+section{margin-top:36px;padding-top:36px}
+}
+@media(max-height:540px){.serviceLayout aside{position:static}}

@@ -1,0 +1,93 @@
+#locate,.markets,.labControls,.urlBar,#metrics{display:flex;align-items:center;gap:8px}
+#locate{margin-top:20px;max-width:370px}
+#locate input,#locate button,.markets button{color:white;background:#182439;border-color:#ffffff45}
+#locate input{flex:1;width:100%}
+#locate input::placeholder{color:#c4cbd8}
+#found{font-size:14px;color:#f6bf88;max-width:380px;margin-top:7px}
+.hero .earthArt{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:14px;padding:28px 0;aspect-ratio:auto;min-height:0}
+.planet{width:min(80%,51vh,510px);aspect-ratio:1;position:relative;touch-action:pan-y;cursor:grab;border-radius:50%;background:radial-gradient(circle at 74% 24%,#495d7e,#24334e 50%,#10192a 82%);box-shadow:0 0 0 1px #ebaa7066,0 0 60px #6d9aea25}
+.planet:active{cursor:grabbing}
+.planet:before,.planet:after{content:'';position:absolute;inset:-9%;border:1px solid #c2cdec22;border-radius:50%;pointer-events:none}
+.planet:after{inset:-19%}
+.planet canvas{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.planet .pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;display:grid;place-items:center;width:39px;height:39px;font-size:13px;font-weight:750;color:#251706;background:#ffa558;border:2px solid #fff;box-shadow:0 0 0 7px #ff993749,0 3px 15px #10192b44}
+.planet .pin:hover{background:white;color:#152139}
+.planet .localPin{background:#85edd1;pointer-events:none}
+.markets{position:relative;z-index:1}
+.markets button{min-width:46px;padding:10px 14px}
+.markets button[aria-pressed=true]{color:#271809;background:#ffb36a}
+.earthArt .sample{position:relative;inset:auto;transform:none;width:min(100%,490px);padding:17px 22px;border-radius:17px}
+.earthArt .sample h3{margin:5px 0;font-size:21px}
+.earthArt .sample .foot{margin-top:10px;padding-top:9px}
+.labs{display:grid;grid-template-columns:36% 1fr;gap:7%;align-items:start}
+.labs h2{font-size:clamp(38px,3.7vw,64px);line-height:1.07}
+.labNav{display:grid;gap:0}
+.labNav a{color:#606979;font-size:17px;padding:13px 18px;border-left:3px solid #e8ecf1}
+.labNav .selected{border-color:#ef852f;color:#182238;font-weight:680;background:linear-gradient(90deg,#fff2e6,transparent)}
+.labStack article{border:1px solid #dce1ea;border-radius:22px;padding:0 clamp(18px,2.35vw,36px) 30px;box-shadow:0 15px 40px #1823380a;scroll-margin-top:var(--pin)}
+.labStack article+article{margin-top:40px}
+.labHeading{display:flex;gap:16px;align-items:center;padding:19px 0;background:white;border-bottom:1px solid #e3e6ed;z-index:2;border-radius:16px 16px 0 0}
+.labHeading img{width:56px;height:56px}
+.labHeading h3{font-size:clamp(24px,2.2vw,35px);font-weight:660}
+.labStack p{font-size:17px;margin:20px 0;line-height:1.57}
+.labStack label{display:grid;gap:7px;font-size:14px;font-weight:650;color:#414b5b}
+.labControls{gap:14px;margin:14px 0 20px}
+.labControls label{flex:1}
+.labStack :is(input,select){width:100%;font-size:16px;font-weight:450;color:#182235;padding-inline:10px}
+.labStack :is(input,select,button,a){scroll-margin-top:calc(var(--nav-height) + 125px)}
+.labStack .context{font-size:14px;margin:14px 0;color:#626b7a}
+.labStack article>a{color:#9c400e;font-weight:650}
+.mockWindow,.results,.consoleDemo{border-radius:16px;border:1px solid #dce1ea;overflow:hidden}
+.mockWindow{margin:auto;max-width:100%;transition:max-width .35s}
+.mockWindow.compact{max-width:310px}
+.urlBar{background:#edf0f6;justify-content:space-between;padding:10px 14px;font-size:13px;color:#50596a}
+.urlBar span:first-child{font-size:10px;color:#8996a8}
+.urlBar button{padding:7px;font-size:12px}
+.hotel{padding:36px 22px;text-align:center;background:linear-gradient(140deg,#152a36dd,#172941f2),url(/study-0.svg) center/cover;color:#fffaea}
+.hotel b{letter-spacing:.25em;font-size:12px}
+.hotel h4{font:normal clamp(32px,3.5vw,56px)/1.1 Georgia;margin:20px 0 0}
+.hotel p{color:#f8debb;margin:12px auto 22px;font-size:16px}
+.hotel button{background:#fbe7c4;color:#122536;border:0;border-radius:3px}
+#hotelFlow{padding-top:18px;font-size:15px}
+#visibility{background:#18263a;color:white;padding:18px;font-weight:620}
+#ranking>div{display:flex;align-items:center;gap:18px;border-bottom:1px solid #e4e8ed;padding:15px 18px;color:#566475;font-size:14px}
+#ranking b{font-size:21px;color:#b24c0c}
+#ranking strong{color:#17305d;font-size:17px}
+#why{font-size:14px;margin:16px}
+.consoleDemo{padding:24px;background:linear-gradient(120deg,#142036,#273850);color:white}
+.consoleDemo small{color:#ffbb78}
+.consoleDemo h4{font-size:26px;margin:10px 0}
+#metrics div{flex:1;padding:14px;background:#ffffff0d;border:1px solid #ffffff25;border-radius:12px;font-size:14px;color:#d1dbe6}
+#metrics b{display:block;font-size:29px;color:white}
+#flow{list-style:none;padding:0;display:grid;gap:9px}
+#flow li:before{content:'○';display:inline-block;width:26px}
+#flow .done{color:#91edcb}
+#flow .done:before{content:'✓'}
+#runTask{background:#ffa960;color:#1a2033;border:0}
+#taskStatus{display:inline-block;margin:8px;font-size:14px}
+@media(min-height:500px){.labHeading{position:sticky;top:var(--nav-height)}}
+@media(max-width:980px){.labs{grid-template-columns:31% 1fr;gap:4%}.labs h2{font-size:34px}.labNav a{padding-inline:10px;font-size:15px}}
+@media(max-width:760px){
+ #locate,#found{margin-inline:auto}
+ .hero .earthArt{width:100%;margin:0 auto 24px;padding:12px 0}
+ .planet{width:min(82%,370px)}
+ #services.labs{display:block}
+ #services .labIntro{position:static;background:none}
+ .labNav{display:flex;flex-wrap:wrap;margin-bottom:20px}
+ .labNav a{font-size:13px;padding:8px;border:0;border-bottom:2px solid #e5e8ed}
+ .labNav .selected{border-color:#dc731e}
+ .labHeading{padding-block:13px;gap:12px}
+ .labHeading img{width:44px;height:44px}
+ .labStack p{font-size:16px}
+ .urlBar span:first-child{display:none}
+ .consoleDemo{padding:17px}
+ .labStack article+article{margin-top:24px}
+}
+@media(max-width:510px){.labControls{display:grid;grid-template-columns:1fr}.labHeading h3{font-size:21px}.markets button{padding-inline:10px}.earthArt .sample{padding:15px}}
+#services .labStack article{display:block;padding:0 clamp(18px,2.35vw,36px) 30px;scroll-margin-top:var(--pin)}
+#services .labStack img{width:52px;height:52px;padding:0;margin:0;background:none;border:none}
+#services .labNav a{grid-column:auto}
+#services .labStack .context{margin:14px 0}
+#services .labStack #why{margin:16px}
+#services .hotel p{margin:12px auto 22px}
+@media(max-width:760px){#services.labs>div:first-child{position:static;padding:0}#services .labStack img{width:43px;height:43px}}

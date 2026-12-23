@@ -1,0 +1,19 @@
+function applyDemo(draft){
+ const n=niches.find(item=>item[0]===draft.key)
+ if(!n||busy||typeof draft.market!=='string'||typeof draft.criteria!=='string'||draft.market.length>120||draft.criteria.length>600)return false
+ const changed=[['market',3],['criteria',4]].some(([key,i])=>fields[key].value.trim()&&fields[key].value!==template?.[i])
+ if(changed&&!confirm('Replace your current market and criteria with the demo selections?'))return false
+ fields.market.value='';fields.criteria.value=''
+ adapt([...n.slice(0,3),draft.market,draft.criteria])
+ fields.market.setCustomValidity('')
+ return true
+}
+document.addEventListener('meridian:demo',e=>{if(!applyDemo(e.detail))e.preventDefault()})
+update()
+let carried=false
+try{
+ const draft=JSON.parse(sessionStorage.getItem('meridian-demo')||'null')
+ sessionStorage.removeItem('meridian-demo')
+ if(draft&&draft.key===params.get('service')&&draft.expires>Date.now())carried=applyDemo(draft)
+}catch{}
+if(!carried)adapt(niches.find(n=>n[0]===params.get('service')))

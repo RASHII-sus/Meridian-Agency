@@ -1,0 +1,20 @@
+<section id="about" class="wrap pad" aria-labelledby="processTitle">
+<header class="walkHead"><div><small>How it works</small><h2 id="processTitle">Work directly with Rashid<span>.</span></h2></div>
+<p>I research each account myself. Choose a project below to see how I turn a brief into a question you can ask a prospect.</p></header>
+<div class="project">
+<div class="caseSide">
+<label for="projectChoice">Example project</label>
+<select id="projectChoice"><option>Web development</option><option>Local SEO</option><option>B2B SaaS</option></select>
+<div class="caseArt"><img src="/service-0.svg" width="110" height="110" alt=""><div><small id="caseCity"></small><h3 id="caseName"></h3></div></div>
+<p>Illustrative research · No client relationship or buying intent implied.</p>
+</div>
+<div class="caseBody">
+<div class="caseTabs" role="group" aria-label="Explore the project"><button>Brief</button><button>Research</button><button>Opener</button><button>Delivery</button></div>
+<div class="casePage" aria-live="polite" aria-atomic="true">
+<h3 id="caseTitle"></h3><p id="caseText"></p>
+<div id="caseExample"></div>
+</div>
+<div class="caseNav"><button id="walkBack" aria-label="Previous stage">←</button><div id="caseDots" aria-hidden="true"></div><button id="walkNext">Next →</button></div>
+</div></div>
+<div class="walkFoot"><p><strong>Review three free samples first.</strong> We’ll agree on the scope, price and delivery date before paid work begins.</p><div><a href="#brief" data-plan="Call">Request a call ↗</a><a href="#brief" class="cta" id="hotelBrief">Adapt this brief ↗</a></div></div>
+</section>

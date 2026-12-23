@@ -1,0 +1,43 @@
+.atlas{background:linear-gradient(#fffbef,#f9efda 45%,#f4d6af);color:#103c38;text-align:center;overflow:hidden}
+.lead{padding:clamp(38px,6vh,86px) 16px 0;position:relative;z-index:1}
+.lead h1{font-size:clamp(54px,7.6vw,135px);letter-spacing:-.075em;line-height:1;margin:20px auto;max-width:none;color:#103c38}
+.lead h1 em{font:italic 1.07em Georgia;color:#c94a1c;letter-spacing:-.07em}
+.lead p{max-width:610px;margin:0 auto 24px;font-size:clamp(16px,1.35vw,21px);line-height:1.5;text-wrap:balance}
+.browse{display:inline-block;margin:12px 20px;font-weight:650;border-bottom:1px solid}
+.panorama{position:relative;margin-top:10px;height:clamp(280px,24vw,490px);background:url(/harbour.svg) center bottom/100% 100% no-repeat}
+.atlas .folders{display:grid;grid-template-columns:repeat(3,1fr);position:absolute;inset:12% 0 auto;margin:0;padding:0;background:none;border:0}
+.atlas .folders button{position:relative;justify-self:center;background:#fffdf4;color:#123c38;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650;line-height:1.2;font-size:15px;padding:13px 18px;border-radius:30px;box-shadow:0 6px 26px #0b302932;border:1px solid #154a40;transition:transform .2s}
+.atlas .folders button span{font:12px monospace;color:#99502c}
+.atlas .folders b{font-size:20px;line-height:1}
+.atlas .folders button:after{content:"";position:absolute;top:calc(100% + 26px);background:#ff733c;width:14px;height:14px;border:3px solid ivory;border-radius:100%;box-shadow:0 0 0 9px #fff7}
+.atlas .folders button:before{content:"";position:absolute;top:100%;height:27px;width:2px;background:#fff}
+.atlas .folders button:hover,.atlas .folders button:focus-visible{transform:translateY(-5px);background:#103c38;color:white}
+#inspector{width:min(92vw,540px);padding:16px;background:#103c38;border:none;border-radius:20px;margin:auto;text-align:left;color:white;max-height:90dvh}
+#inspector::backdrop{background:#072925b8;backdrop-filter:blur(5px)}
+#inspector .deskTop{display:flex;align-items:center;justify-content:space-between;padding:0 8px 12px}
+#closeExample{color:white;background:none;padding:10px}
+#inspector .paper{color:#103c38;transform:none}
+#rows .record label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;overflow-wrap:anywhere}
+#rows input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:#13534e;margin:0}
+#rows .record:has(:checked){background:#e1efdd}
+#research .researchTools{flex-wrap:wrap;gap:14px}
+#picks:disabled{opacity:.55}
+@media(max-width:900px){
+.panorama{background-size:cover;height:230px}
+.atlas .folders{top:10%}
+.atlas .folders button{font-size:13px;padding:12px;gap:6px}
+.atlas .folders button span{display:none}
+}
+@media(max-width:640px){
+.lead h1{max-width:9em;font-size:clamp(49px,12vw,72px);text-wrap:balance}
+.lead p{max-width:360px}
+.lead .browse{display:block;width:fit-content;margin:17px auto}
+.panorama{height:clamp(160px,42vw,240px);background-size:100% auto;margin-top:0}
+.atlas .folders{inset:4px 8px auto;gap:5px}
+.atlas .folders button{height:48px;font-size:12px;width:100%;padding:5px;border-radius:12px;white-space:normal}
+.atlas .folders button:after{top:calc(100% + 16px);width:10px;height:10px}
+.atlas .folders button:before{height:17px;background:#103c38}
+.atlas .folders b{font-size:15px}
+#inspector{padding:9px}
+}
+

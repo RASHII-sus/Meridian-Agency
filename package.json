@@ -1,0 +1,11 @@
+{
+  "name": "meridian-web-firebase",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "preview": "node scripts/preview.cjs",
+    "generate:reference": "node scripts/generate-reference.cjs",
+    "test": "node tests/build.cjs"
+  }
+}

@@ -1,0 +1,22 @@
+}
+function selection(key){
+ const value=id=>at(id).value.trim()
+ if(key==='web-development')return {key,market:'Hotels in '+value('city'),criteria:'Find independent hotel websites focused on '+value('goal').toLowerCase()+'. Review the '+(at('device').getAttribute('aria-pressed')==='true'?'mobile':'desktop')+' journey and include a source link and a question for each account.'}
+ if(key==='seo')return {key,market:'Dental clinics in '+value('area'),criteria:'Review local search opportunities for “'+(value('term')||'dental services')+'”. Search intent: '+value('intent')+'. Check treatment pages and location relevance.'}
+ return {key,market:value('business')+' teams',criteria:'Find teams that need to '+value('need').toLowerCase()+'. Look for public evidence related to '+at('feature').textContent.toLowerCase()+' workflows.'}
+}
+for(const link of document.querySelectorAll('.useDemo')){
+ const page=!!at('interactive')
+ const targets=page?[link,...document.querySelectorAll('.serviceHero .cta,#pilotLink')]:[link]
+ for(const target of targets)target.addEventListener('click',e=>{
+  const draft=selection(link.dataset.service)
+  if(!page){
+   const event=new CustomEvent('meridian:demo',{detail:draft,cancelable:true})
+   if(!document.dispatchEvent(event))e.preventDefault()
+   return
+  }
+  try{sessionStorage.setItem('meridian-demo',JSON.stringify({...draft,expires:Date.now()+120000}))}
+  catch{e.preventDefault();window.alert('Tab storage is unavailable. Copy these details into your brief: '+draft.market+' — '+draft.criteria)}
+ })
+}
+})()

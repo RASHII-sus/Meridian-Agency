@@ -1,0 +1,86 @@
+.earthArt .findMarket{position:relative;align-self:flex-end;z-index:2;width:min(100%,350px);margin:0 0 10px}
+.findMarket #locate{margin:0}
+.findMarket #found{font-size:13px}
+.earthArt .sample{margin-top:16px;transform:rotate(-1.6deg);transition:transform .32s ease,box-shadow .32s ease}
+.earthArt .sample:is(:hover,:focus-visible){transform:translateY(-6px) rotate(0);box-shadow:0 24px 55px #030e2070,0 0 0 2px #ffae67}
+.sample .foot b{transition:transform .25s}
+.sample:hover .foot b{transform:translateX(4px)}
+#services .labIntro small{font-size:clamp(20px,1.65vw,30px);color:#a74310;letter-spacing:-.035em}
+#services .labIntro h2{font-size:clamp(42px,4.4vw,82px);letter-spacing:-.06em;font-weight:650;line-height:1.04}
+#services .labStack img,.servicePage .labHeading img{width:clamp(72px,6.6vw,114px);height:auto;flex:none}
+.labStack .labHeading h3{font-size:clamp(29px,2.4vw,47px)}
+.labStack .labHeading{padding:15px 0}
+.labStack article>a.useDemo,.serviceContent .labStack a.useDemo{display:inline-flex;background:#182338;color:white;margin:6px 16px 6px 0;padding:13px 18px;border-radius:12px;font-size:15px}
+.labStack article>a.useDemo:hover{background:#354b6d}
+.serviceContent .labHeading{top:var(--nav-height)}
+.serviceContent .labStack .hotel p{color:#f8debb}
+.serviceContent .labStack h4{line-height:1.16}
+.serviceContent .labStack .context{font-size:14px}
+select{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+select:hover{border-color:#9da8bb}
+select:focus-visible{outline:none;box-shadow:0 0 0 3px #ff993e44;border-color:#d26a16}
+@supports (appearance:base-select){
+ select,select::picker(select){appearance:base-select}
+ select{align-items:center;gap:10px}
+ select::picker-icon{color:inherit;font-size:13px;opacity:.8;transition:rotate .18s}
+ select:open::picker-icon{rotate:180deg}
+ select::picker(select){background:#fff;color:#19243a;border:1px solid #dce1ea;border-radius:15px;padding:6px;box-shadow:0 14px 40px #15223b29;margin-block:6px;max-height:min(330px,45dvh);overflow:auto;overscroll-behavior:contain;font:500 15px/1.4 Geist,Arial,sans-serif}
+ select option,.caseSide select option{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:10px;min-height:44px;color:#28364b;background:white;white-space:normal}
+ select option:checked,.caseSide select option:checked{color:#86380e;background:#fff1e3;font-weight:650}
+ select option:is(:focus-visible,:hover),.caseSide select option:hover{background:#edf1f7;color:#142341;outline-offset:-2px}
+ select option::checkmark{order:1;margin-left:auto;color:#b64d11;font-weight:800}
+}
+@media(max-width:980px){
+ #services.labs{grid-template-columns:35% 1fr}
+ #services .labIntro h2{font-size:clamp(34px,4.4vw,44px)}
+ #services .labStack img,.servicePage .labHeading img{width:66px}
+ .labStack .labHeading h3{font-size:26px}
+ .serviceContent .labControls{display:grid;grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .earthArt .findMarket{align-self:center;margin:10px 0 18px}
+ #services .labIntro h2{font-size:clamp(35px,8vw,52px);max-width:17ch;margin:12px 0 28px}
+ #services .labStack img,.servicePage .labHeading img{width:58px}
+ .labStack .labHeading h3{font-size:clamp(21px,5.7vw,27px)}
+ .labStack article>a.useDemo{display:flex;justify-content:center;margin:12px 0 18px}
+}
+@media(prefers-reduced-motion:reduce){.earthArt .sample,.earthArt .sample:hover,.sample:hover .foot b{transform:none}}
+@media(forced-colors:active){select:focus-visible{outline:2px solid Highlight}}
+@media print{.labHeading{position:static}}
+@supports (appearance:base-select){select::picker(select){max-width:calc(100vw - 24px)}}
+.hero .earthArt{gap:0;justify-content:center;padding-block:34px}
+.earthArt .findMarket{margin:0 0 clamp(45px,5vw,85px);width:min(100%,385px)}
+.earthArt .planet{flex:none;width:min(76%,48vh,480px)}
+.earthArt .planet:before{inset:-6%}
+.earthArt .planet:after{inset:-11%}
+.hero .earthArt .sample{margin-top:clamp(48px,5vw,86px);flex:none}
+#found{position:absolute;top:100%;right:0}
+.planet .pin.extra{width:32px;height:32px;background:#152239;color:#ffdaaf;border:1px solid #ffb162;font-size:11px;box-shadow:0 2px 9px #10192b80}
+.planet .pin.extra:hover{color:#142238;background:#fff1da}
+#locate{position:relative}
+#countries{position:absolute;top:calc(100% + 9px);width:100%;left:0;z-index:5;max-height:min(310px,42dvh);overflow:auto;overscroll-behavior:contain;border:1px solid #52637b;box-shadow:0 18px 44px #070d1f88;border-radius:18px;background:#152239;color:#f3f6ff;padding:7px;text-align:left;scrollbar-color:#65758c #152239;scrollbar-width:thin}
+#countries small{display:block;position:sticky;top:-7px;background:#152239;padding:11px;color:#bac9db;font-size:13px}
+#countries [role=option]{display:flex;align-items:center;gap:13px;padding:9px 12px;border-radius:11px;cursor:pointer;scroll-margin-top:46px;font-size:15px}
+#countries [role=option]:is(:hover,[aria-selected=true]){background:#2b405e}
+#countries b{width:36px;flex:none;background:#ffffff0c;border:1px solid #ffffff21;color:#ffbe81;font-size:12px;padding:5px;border-radius:8px;text-align:center}
+#countries [role=option]:after{content:'↗';margin-left:auto;color:#a8b8ce}
+@media(max-width:760px){.hero .earthArt{padding:20px 0}.earthArt .planet{width:min(83%,355px)}.earthArt .findMarket{margin-bottom:54px}.hero .earthArt .sample{margin-top:48px}}
+/* Keep the full spotlight in the first desktop viewport. */
+@media(min-width:761px){
+ .hero .earthArt{justify-content:flex-start;padding-block:clamp(15px,2.6svh,34px) 28px}
+ .earthArt .findMarket{margin-bottom:clamp(34px,5.8svh,64px)}
+ .earthArt .planet{width:min(76%,48svh,510px,max(265px,calc(100svh - var(--nav-height) - 349px)))}
+ .hero .earthArt .sample{right:auto;left:clamp(-84px,-4vw,-28px);margin-top:clamp(30px,4.4svh,50px);width:min(94%,500px);padding:15px 21px;transform:rotate(-1deg)}
+ .hero .earthArt .sample:is(:hover,:focus-visible){transform:translateY(-4px)}
+ .hero .earthArt .sample p{font-size:clamp(14px,1vw,16px);line-height:1.4}
+ .hero .earthArt .sample .foot{margin-top:8px;padding-top:8px}
+}
+@media(min-width:761px) and (max-width:1100px){.hero .earthArt .sample{left:0;padding:14px 16px}}
+@media(min-width:761px) and (max-height:730px){
+ .hero .earthArt{padding-top:12px}
+ .earthArt .findMarket{margin-bottom:32px}
+ .hero .earthArt .sample{padding:11px 16px;margin-top:28px}
+ .hero .earthArt .sample p{font-size:14px}
+}
+@media(max-width:760px){.hero .earthArt .sample{margin-top:36px;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero .earthArt .sample:is(:hover,:focus-visible){transform:none}}

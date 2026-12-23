@@ -1,0 +1,5 @@
+<div class="art earthArt">
+<div class="findMarket"><form id="locate"><input type="search" aria-label="Find your country" role="combobox" aria-controls="countries" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Find your country" required><div id="countries" role="listbox" aria-label="Countries" hidden></div><button>Locate ↗</button></form><div id="found" role="status"></div></div><div class="planet" tabindex="0" role="group" aria-label="Globe. Press Enter to pause or resume rotation. Use arrow keys to rotate."><canvas width="900" height="900" aria-hidden="true"></canvas></div>
+
+<a class="sample" href="#research" aria-live="polite"><div class="row between"><small>Account spotlight</small><span class="tag">Source linked</span></div><h3></h3><p></p><div class="row between foot"><span></span><b>See the research ↗</b></div></a>
+</div></div>

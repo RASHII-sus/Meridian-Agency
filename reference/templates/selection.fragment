@@ -1,0 +1,6 @@
+<dialog id="references" aria-labelledby="refTitle">
+<div class="refBar"><small>Research library</small><button id="dismissRefs" aria-label="Close">✕</button></div>
+<h3 id="refTitle">Which companies fit?</h3>
+<p>Choose examples of the kind of company you want. You can edit your brief before sending.</p>
+<div id="refList"></div><div id="refPreview"></div><p id="refLimit" role="status"></p>
+<button class="cta" id="applyRefs">Add to brief →</button></dialog>

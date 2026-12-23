@@ -1,0 +1,16 @@
+<svg viewBox="0 0 600 590" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="glass" x2=".84" y2="1"><stop stop-color="#5045a8" stop-opacity=".24"/><stop offset=".56" stop-color="#8172fd" stop-opacity=".36"/><stop offset="1" stop-color="#cbbcff" stop-opacity=".65"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#7362e4"/><stop offset=".27" stop-color="#e3e1ff"/><stop offset=".58" stop-color="#8270f5"/><stop offset=".94" stop-color="#ece6ff"/><stop offset="1" stop-color="#9586ff"/></linearGradient>
+<radialGradient id="aura"><stop stop-color="#eadfff"/><stop offset=".18" stop-color="#ac90ff" stop-opacity=".86"/><stop offset="1" stop-color="#795dff" stop-opacity="0"/></radialGradient>
+<pattern id="matrix" patternUnits="userSpaceOnUse" width="44" height="24"><path d="M0 0L44 24M0 24L44 0" stroke="#ccc5ff" stroke-opacity=".33" stroke-width=".8"/></pattern>
+<path id="pane" d="M62 0Q52-6 67-14L280-127Q300-138 320-127L533-14Q548-6 538 0L320 118Q300 128 280 118Z"/>
+<g id="plate"><use href="#pane" y="7" fill="#372b87" stroke="#988aff"/><use href="#pane" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/><use href="#pane" fill="url(#matrix)"/></g>
+<g id="point"><circle r="28" fill="url(#aura)"/><ellipse rx="6" ry="3.8" fill="white"/></g>
+</defs>
+<g transform="translate(0 417)"><use href="#plate"/><g opacity=".95"><use href="#point" x="173" y="-8"/><use href="#point" x="354" y="58"/><use href="#point" x="281" y="77"/><use href="#point" x="437" y="-3"/><use href="#point" x="245" y="-57"/></g></g>
+<path d="M173 409V290M354 475V356M437 414V295" stroke="#b5a8ff" stroke-dasharray="3 6"/>
+<g transform="translate(0 298)"><g class="middle"><use href="#plate"/><path d="M173-8L300-75 437-3 354 58 300 28Z" stroke="#dedaff" stroke-width="1.8"/><use href="#point" x="173" y="-8"/><use href="#point" x="354" y="58"/><use href="#point" x="437" y="-3"/></g></g>
+<path d="M300 326V164" stroke="#eae4ff" stroke-width="2"/><circle class="trace" cx="300" cy="308" r="25" fill="url(#aura)"/>
+<g transform="translate(0 170)"><g class="crown"><use href="#plate"/><g transform="translate(300 -4) scale(1 .54)" stroke="#edeaff"><circle r="94" stroke-opacity=".55"/><circle r="73" stroke-width="2"/><circle r="45" stroke-dasharray="3 5"/><path d="M-114 0h42M72 0h42M0-114v42M0 72v42" stroke-width="2"/></g><circle cy="-4" cx="300" r="85" fill="url(#aura)"/><circle cy="-4" cx="300" r="9" fill="white"/></g></g>
+</svg>
