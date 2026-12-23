@@ -156,7 +156,7 @@ function values(){
  v.email=v.email.toLowerCase();
  v.time=v.kind==='Call'&&fields.slot.value?new Date(fields.slot.value).toISOString()+' '+zone:'';
  v.packageSize=pack();
- v.source=(params.get('utm_source')||'direct').replace(/[^a-z0-9_-]/ig,'').slice(0,40)||'direct';
+ v.source=('firebase-'+(params.get('utm_source')||'direct')).replace(/[^a-z0-9_-]/ig,'').slice(0,40);
  return v
 }
 function brief(){

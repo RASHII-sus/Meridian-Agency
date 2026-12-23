@@ -64,7 +64,7 @@ const prospects=[
 {"key":"Stardex","name":"Stardex","domain":"stardex.com","set":"US SaaS","city":"New York","type":"Operations and sales","sig":"Recruiting CRM","act":"Recruiter ramp time","ask":"How long does it take a new recruiter to work confidently in Stardex?","why":"Their customers have to change a daily habit, which usually takes some guidance.","role":"Founder","confirm":"Open roles and team size on their own site. Directory details can be out of date.","facts":[["Team","10 people listed"],["Founded","2021"],["Y Combinator","Summer 2021 batch"]],"traits":[],"checked":true,"src":"https://www.ycombinator.com/companies/industry/saas/new-york/hiring"}
 ];
 const traitNames={offsite:'Booking moves to another site',group:'Linked to a group',online:'Online booking link',multi:'More than one clinic',prices:'Prices on the page',team20:'20 or more people',small:'Fewer than 10 people',new:'Founded since 2023'};
-/* Column names match the Meridian CRM importer. Notes carries the evidence, because the importer has no source field. */
+/* Column names match the Meridian CRM importer. The CRM also reads the list above directly, so keep it as plain JSON between "const prospects=[" and "];". */
 function prospectCsv(list){
  const cell=v=>'"'+String(v).replace(/^[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
  const notes=p=>'Signal: '+p.sig+'. Investigate: '+p.act+'. Ask: '+p.ask+' Confirm first: '+p.confirm+' Source: '+p.src+(p.checked?' (opened 23 Dec 2026)':' (needs another check)');
