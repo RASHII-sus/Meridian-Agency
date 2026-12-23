@@ -77,7 +77,7 @@
  const codes='PK CA BR ZA IN AE SG JP NZ MX AR NG DE FR ES ID KE SA PH TR KR EG'.split(' ')
  const more=codes.map(code=>countries.find(r=>r[1]===code)).filter(Boolean).map(row=>{
   const b=document.createElement('button')
-  b.className='pin extra';b.textContent=row[1];b.title=row[0];b.setAttribute('aria-label','Locate '+row[0]);b.onclick=()=>chooseCountry(row);planet.append(b)
+  b.className='pin extra';b.textContent=row[1];b.title=row[0];b.setAttribute('aria-label',row[1]+', show '+row[0]);b.onclick=()=>chooseCountry(row);planet.append(b)
   return [b,row]
  })
  function chooseCountry([name,code,phi,lambda]){

@@ -27,5 +27,5 @@ update()
 // Anchor links stop below the header, whatever its height
 ;(()=>{
  const header=document.querySelector('header'),fit=()=>document.documentElement.style.setProperty('--nav-height',header.offsetHeight+'px')
- fit();new ResizeObserver(fit).observe(header)
+ new ResizeObserver(fit).observe(header) // runs once on load too, after the first layout
 })()

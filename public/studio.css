@@ -904,3 +904,20 @@ header .cta{white-space:pre}
 .voice .by a{flex:none}
 @media(max-width:900px){.packs{grid-template-columns:minmax(0,1fr);gap:22px}}
 .packSet>.beyond{margin-top:22px;max-width:none}.packSet>.beyond a{color:#963b0a;text-decoration:underline}
+
+/* Field guides */
+.copy table{width:100%;border-collapse:collapse;margin:22px 0 26px;font-size:16px;line-height:1.5}
+.copy :is(th,td){text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid #dfe3ea}
+.copy thead th{font-weight:650}
+.copy :is(ul,ol){padding-left:1.3em;margin:14px 0 22px}
+.copy li{margin:8px 0;padding-left:4px}
+.copy blockquote{margin:22px 0;padding:4px 0 4px 24px;border-left:3px solid #f58634}
+.copy p.byline.byline{font-size:15px;line-height:1.5;margin-bottom:26px}
+@media(max-width:520px){.copy table{font-size:15px}.copy :is(th,td){padding-right:10px;overflow-wrap:anywhere}}
+.guideList{display:grid;gap:0;padding-block:clamp(36px,5vw,72px)}
+.guideList a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 6%;padding:28px 0;border-bottom:1px solid #dfe3ea;color:inherit}
+.guideList h2{font-size:clamp(22px,2.1vw,30px);line-height:1.2;margin:0}
+.guideList p{margin:0;color:#4d586c}
+.guideList a:hover h2{text-decoration:underline;text-underline-offset:.18em}
+.priceBelow{margin-bottom:60px}
+@media(max-width:760px){.guideList a{grid-template-columns:1fr}}

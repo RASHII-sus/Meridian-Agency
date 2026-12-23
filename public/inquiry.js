@@ -159,7 +159,7 @@ function values(){
  v.time=v.kind==='Call'&&fields.slot.value?new Date(fields.slot.value).toISOString()+' '+zone:'';
  v.packageSize=pack();
  if(v.kind==='Monthly'&&fields.volume.value)v.criteria+='\nEach month: '+fields.volume.selectedOptions[0].textContent;
- v.source=('firebase-'+(params.get('utm_source')||'direct')).replace(/[^a-z0-9_-]/ig,'').slice(0,40);
+ v.source=('firebase-'+meridianChannel()).replace(/[^a-z0-9_-]/ig,'').slice(0,40);
  return v
 }
 function brief(){
