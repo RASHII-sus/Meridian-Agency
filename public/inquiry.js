@@ -184,7 +184,7 @@ form.onsubmit=async e=>{
  busy=true;form.setAttribute('aria-busy','true');for(const f of fields)f.disabled=true;status.textContent='Sending…';
  try{
   const r=await fetch(endpoint+'?documentId='+id,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(18000)});
-  if(!r.ok)throw Error();
+  if(!r.ok&&r.status!==409)throw Error(); // 409 means an earlier attempt with this reference was already saved
   receipt.querySelector('h3').textContent=preview?'Test inquiry saved':v.kind==='Call'?'Call requested':'Thanks, '+v.name.split(/\s+/)[0]+'.';
   receipt.querySelector('p').textContent='Reference '+id.slice(0,8).toUpperCase()+' · '+(preview?'Local demo only. No email sent.':'Rashid will reply to '+v.email+'. '+(v.kind==='Call'?'Please wait for confirmation before adding the meeting to your calendar.':'Keep the reference for any follow-up.'));
   form.reset();$('#lengthHint').textContent='Up to 600 characters';form.hidden=true;receipt.hidden=false;receipt.focus();status.textContent='Please leave out confidential data.';previous='';template=null;
